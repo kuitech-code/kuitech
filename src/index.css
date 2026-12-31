@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #060b19;
+    color: #f8fafc;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.bg-tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes slow-glow {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+.animate-slow-glow {
+  animation: slow-glow 4s ease-in-out infinite;
+}
+@keyframes scroll-website {
+  0%, 15% {
+    transform: translateY(0);
+  }
+  85%, 100% {
+    /* Moves the image up so the bottom aligns with the card container */
+    transform: translateY(calc(-100% + 14rem)); 
+  }
+}
+
+.animate-website-scroll {
+  /* 14 seconds total per scroll cycle; pauses when you hover over the card */
+  animation: scroll-website 14s ease-in-out infinite alternate;
+}
+
+.group:hover .animate-website-scroll {
+  animation-play-state: paused;
+}
+/* Sleek Tech-Blue Dark Scrollbar for Lightbox */
+.lightbox-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.45) #060b19;
+}
+
+.lightbox-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lightbox-scroll::-webkit-scrollbar-track {
+  background: #060b19;
+  border-radius: 9999px;
+}
+
+.lightbox-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.4);
+  border-radius: 9999px;
+  border: 2px solid #060b19;
+}
+
+.lightbox-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.75);
+}
+
+
+
+
+
+
+
+
+
+
+
