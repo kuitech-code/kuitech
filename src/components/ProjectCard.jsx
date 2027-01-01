@@ -8,8 +8,6 @@ import {
   Images,
   MapPin,
 } from "lucide-react";
-import { COMPANY_INFO } from "../data/siteData";
-
 export default function ProjectCard({ project, whatsappUrl, onOpenGallery }) {
   const [currentIdx, setCurrentIdx] = useState(0);
 
@@ -31,13 +29,7 @@ export default function ProjectCard({ project, whatsappUrl, onOpenGallery }) {
   };
 
   const handleBuyInquire = () => {
-    const phone = COMPANY_INFO?.whatsappNumber || "254741144959";
-    const text = `Hi KuiTech Solutions! I'm interested in buying/inquiring about the "${project.title}" project.`;
-    window.open(
-      `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

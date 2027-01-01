@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { PROJECTS, PRICING_TIERS, CONTACT_INFO } from '../data/projects';
 import ProjectCard from './ProjectCard';
 import ImageLightbox from './ImageLightbox';
@@ -19,7 +19,7 @@ export default function PortfolioSection() {
     const msg = encodeURIComponent(
       `Hello Kuitech Solutions, I'm interested in "${projectTitle}". Could you share more details and pricing?`
     );
-    return `https://wa.me{CONTACT_INFO.whatsappNumber}?text=${msg}`;
+    return `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${msg}`;
   };
 
   return (

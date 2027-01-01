@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MessageSquare, Send, Mail } from "lucide-react";
-import { COMPANY_INFO } from "../data/siteData";
+import { COMPANY_INFO, SOCIAL_LINKS } from "../data/siteData";
 import logo from "../assets/logo.png";
 
 const STEPS = [
@@ -20,7 +20,7 @@ export default function Contact() {
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
     const message = `Hi ${COMPANY_INFO.name}! My name is ${formData.name || "a prospective client"}. I'm interested in a ${formData.projectType}. Details: ${formData.details}`;
-    const url = `https://wa.me{COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -68,7 +68,7 @@ export default function Contact() {
 
               <div className="mt-8 space-y-4">
                 <a
-                  href={`https://wa.me{COMPANY_INFO.whatsappNumber}`}
+                  href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-300 transition hover:bg-emerald-500/20"
@@ -169,6 +169,19 @@ export default function Contact() {
               className="relative z-10 h-14 w-auto object-contain drop-shadow-[0_0_12px_rgba(56,189,248,0.3)]"
             />
           </a>
+          <nav aria-label="Social media" className="mb-4 flex flex-wrap justify-center gap-6">
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-400 transition hover:text-sky-400"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <p>© {new Date().getFullYear()} All rights reserved. Made by KuiTech Solutions</p>
         </div>
       </footer>

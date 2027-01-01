@@ -5,6 +5,12 @@ export const COMPANY_INFO = {
   email: "hello@kuitech.co.ke",
 };
 
+export const SOCIAL_LINKS = [
+  { label: "TikTok", url: "https://www.tiktok.com/@kuitech254" },
+  { label: "Instagram", url: "https://www.instagram.com/kuitech_ke/" },
+  { label: "Facebook", url: "https://web.facebook.com/profile.php?id=61586147013863" },
+];
+
 export const SERVICES = [
   {
     id: "custom-code",
